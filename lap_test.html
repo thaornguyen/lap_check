@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checklist test laptop cũ — không cần USB</title>
+<style>
+  :root{
+    --bg:#f6f5f2;
+    --card:#ffffff;
+    --ink:#1c1b19;
+    --muted:#6b6862;
+    --line:#e3e0da;
+    --accent:#1f6f4f;
+    --accent-soft:#e7f1ec;
+    --warn:#8a4b12;
+    --warn-soft:#fbf0e4;
+    --danger:#a32d20;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;line-height:1.5;padding-bottom:64px;
+  }
+  .wrap{max-width:700px;margin:0 auto;padding:0 14px}
+
+  header.top{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,245,242,.94);backdrop-filter:saturate(180%) blur(10px);
+    border-bottom:1px solid var(--line);padding:10px 0 9px;
+  }
+  .top-inner{display:flex;align-items:center;gap:12px}
+  h1{font-size:16px;margin:0;font-weight:650;letter-spacing:-.01em;flex:1}
+  .counter{
+    font-variant-numeric:tabular-nums;font-size:13px;font-weight:650;
+    background:var(--accent-soft);color:var(--accent);
+    padding:4px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .bar{height:3px;background:var(--line);border-radius:2px;margin-top:9px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0}
+  .intro p{margin:0 0 8px}
+  .intro p:last-child{margin-bottom:0}
+  .small{font-size:13.5px;color:var(--muted)}
+
+  h2{font-size:15px;margin:26px 0 10px;font-weight:650;display:flex;align-items:center;gap:9px;letter-spacing:-.01em}
+  h2 .num{
+    font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+    border-radius:6px;min-width:22px;height:22px;
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+  }
+  h2 .tag{
+    font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.04em;
+    color:var(--warn);background:var(--warn-soft);padding:2px 7px;border-radius:5px;
+  }
+
+  ul.list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  ul.list > li{border-top:1px solid var(--line)}
+  ul.list > li:first-child{border-top:none}
+  label.item{display:flex;gap:11px;padding:12px 14px;cursor:pointer;align-items:flex-start}
+  label.item input{
+    appearance:none;-webkit-appearance:none;width:21px;height:21px;flex:none;margin:1px 0 0;
+    border:1.8px solid #c3bfb7;border-radius:6px;background:#fff;position:relative;transition:all .12s ease;
+  }
+  label.item input:checked{background:var(--accent);border-color:var(--accent)}
+  label.item input:checked::after{
+    content:"";position:absolute;left:6.5px;top:2.5px;width:5px;height:10px;
+    border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg);
+  }
+  .txt{flex:1;min-width:0}
+  label.item input:checked ~ .txt{opacity:.42}
+  label.item input:checked ~ .txt > b{text-decoration:line-through;text-decoration-thickness:1px}
+  .txt b{font-weight:600}
+  .hint{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12.5px;background:#f0eee9;padding:1.5px 5px;border-radius:4px;word-break:break-all;
+  }
+  pre{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12px;line-height:1.55;background:#26241f;color:#f0ece3;
+    padding:10px 12px;border-radius:8px;margin:7px 0 0;overflow-x:auto;white-space:pre;
+  }
+  .flag{color:var(--danger);font-weight:600}
+  .ok{color:var(--accent);font-weight:600}
+
+  .numbers{background:#fffdf7;border:1px solid #ece3cf;border-radius:12px;padding:14px 16px;margin:16px 0 0}
+  .numbers h3{margin:0 0 10px;font-size:14px;font-weight:650}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  table th,table td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid #ece3cf;vertical-align:top}
+  table th{font-weight:600;color:var(--muted);font-size:12.5px}
+  table tr:last-child td{border-bottom:none}
+
+  .notes{margin-top:26px}
+  .notes h2{margin-top:0}
+  textarea{
+    width:100%;min-height:180px;border:1px solid var(--line);border-radius:12px;
+    padding:13px 14px;font:inherit;font-size:15px;background:var(--card);color:var(--ink);
+    resize:vertical;line-height:1.6;
+  }
+  textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  footer{margin:30px 0 0;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.6}
+
+  @media print{
+    body{background:#fff;padding:0}
+    header.top{position:static;background:none;backdrop-filter:none}
+    .bar,.counter{display:none}
+    ul.list,.intro,.numbers{break-inside:avoid}
+    label.item input:checked ~ .txt{opacity:1}
+    pre{background:#f2f2f2;color:#111;border:1px solid #ddd}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-inner">
+      <h1>Checklist test laptop cũ</h1>
+      <span class="counter" id="counter">0 / 0</span>
+    </div>
+    <div class="bar"><i id="barfill"></i></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="intro">
+    <p><strong>Không cần USB, không cần cài phần mềm.</strong> Toàn bộ checklist này dùng công cụ có sẵn trong Windows và trong BIOS của máy.</p>
+    <p><strong>Chỉ cần mang:</strong> điện thoại (để tra cứu + chụp ảnh), tai nghe, và chuột USB nếu có.</p>
+    <p class="small">Dành ít nhất 30–45 phút cho mỗi máy. Shop nào không cho test kỹ thì bỏ qua. Chạm vào từng dòng để tick.</p>
+  </div>
+
+  <div class="numbers">
+    <h3>Số liệu chuẩn cần nhớ</h3>
+    <table>
+      <tr><th>Hạng mục</th><th>Đạt</th><th>Loại</th></tr>
+      <tr><td>Độ chai pin<br><span class="small">Full Charge / Design</span></td><td>&gt; 70%</td><td class="flag">&lt; 60%</td></tr>
+      <tr><td>Cycle count pin</td><td>&lt; 500</td><td class="flag">&gt; 800</td></tr>
+      <tr><td>Xung CPU khi tải 100%<br><span class="small">i5-8250U</span></td><td>giữ &gt; 2.0 GHz</td><td class="flag">tụt &lt; 1.5 GHz</td></tr>
+      <tr><td>Loại ổ (BusType)</td><td>NVMe</td><td class="flag">SATA <span class="small">(nếu quảng cáo NVMe)</span></td></tr>
+      <tr><td>SSD HealthStatus</td><td>Healthy</td><td class="flag">Warning / Unhealthy</td></tr>
+      <tr><td>SSD 256 GB thật</td><td>≈ 238 GB</td><td class="flag">thấp hơn nhiều</td></tr>
+      <tr><td>Tốc độ đọc tuần tự</td><td>&gt; 1.500 MB/s</td><td class="flag">~500 MB/s = SATA</td></tr>
+    </table>
+  </div>
+
+  <h2><span class="num">0</span> Chạy sẵn bộ test của hãng <span class="tag">nhanh nhất</span></h2>
+  <ul class="list">
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>ThinkPad — Lenovo UEFI Diagnostics</b><span class="hint">Khởi động lại, bấm liên tục <b>F10</b> khi hiện logo Lenovo (nếu không vào được thì bấm <b>F12</b> → chọn mục có chữ "Diagnostic"). Chọn <b>Run All</b> — nó tự test RAM, ổ cứng, pin, bàn phím, màn hình. Mất ~10 phút, không cần Windows.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Dell — SupportAssist / ePSA</b><span class="hint">Khởi động lại, bấm liên tục <b>F12</b> → chọn <b>Diagnostics</b>. Chạy chế độ <b>Thorough</b> nếu có thời gian. Test toàn bộ phần cứng kể cả pin và màn.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Chụp lại màn hình kết quả</b><span class="hint">Nếu báo lỗi, ghi lại mã lỗi để tra hoặc để mặc cả.</span></span></label></li>
+  </ul>
+
+  <h2><span class="num">1</span> Danh tính máy</h2>
+  <ul class="list">
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Lấy serial number</b><span class="hint">Mở CMD (bấm Win, gõ <code>cmd</code>) rồi chạy:</span>
+      <pre>wmic bios get serialnumber</pre>
+      <span class="hint">Tra tại <b>pcsupport.lenovo.com</b> (ThinkPad) hoặc <b>dell.com/support</b> (Dell) — xem đúng model và ngày xuất xưởng.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Đối chiếu cấu hình thật</b><span class="hint">Bấm Win, gõ <code>msinfo32</code> — kiểm tra CPU, RAM, model có khớp quảng cáo không.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Xem lịch sử lỗi của máy</b><span class="hint">Bấm Win+R, gõ <code>perfmon /rel</code> → Reliability Monitor. Nhiều dấu X đỏ về "Hardware error" hay "Windows stopped working" là dấu hiệu xấu.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Vào BIOS kiểm tra khoá</b><span class="hint">ThinkPad bấm <b>F1</b>, Dell bấm <b>F2</b> lúc khởi động. Không được có <b>Supervisor / Admin password</b>. Mục <b>Computrace / Absolute</b> phải ở "Disabled" — <span class="flag">nếu đang "Activated" thì khoá vĩnh viễn, bỏ máy.</span></span></span></label></li>
+  </ul>
+
+  <h2><span class="num">2</span> Pin <span class="tag">quan trọng nhất</span></h2>
+  <ul class="list">
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Xuất báo cáo pin</b><span class="hint">Mở CMD và chạy:</span>
+      <pre>powercfg /batteryreport /output "%USERPROFILE%\Desktop\pin.html"</pre>
+      <span class="hint">Mở file <b>pin.html</b> vừa hiện trên Desktop.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>So Design Capacity với Full Charge Capacity</b><span class="hint">Đây là độ chai. Trên 70% ổn · 60–70% trả giá · dưới 60% yêu cầu thay pin.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Xem Cycle Count</b><span class="hint">Nằm ở bảng "Installed batteries". Dưới 500 là tốt với máy 2018.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Test xả thực tế</b><span class="hint">Rút sạc, mở YouTube 15 phút. Tụt hơn 8% là pin yếu.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Kiểm tra pin phồng</b><span class="hint">Đặt máy trên bàn phẳng xem có bập bênh; ấn touchpad xem có bị đội lên, cứng bất thường.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Cắm sạc lại</b><span class="hint">Phải báo "đang sạc" ổn định, không chớp tắt.</span></span></label></li>
+  </ul>
+
+  <h2><span class="num">3</span> Màn hình <span class="tag">hỏng là tốn nhất</span></h2>
+  <ul class="list">
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Tạo trang test màu bằng Notepad</b><span class="hint">Mở Notepad, gõ đúng dòng này:</span>
+      <pre>&lt;body onclick="document.body.style.background=
+c[++i%6]"&gt;&lt;script&gt;c=['#000','#fff','#f00',
+'#0f0','#00f','#888'];i=0;document.body.
+style.background='#000'&lt;/script&gt;</pre>
+      <span class="hint">Ctrl+S → chọn <b>Save as type: All Files</b> → đặt tên <code>t.html</code> lưu ra Desktop. Mở file, bấm <b>F11</b>, <b>click chuột để đổi màu</b>: đen → trắng → đỏ → lá → dương → xám.</span>
+      <span class="hint"><b>Cách dễ hơn nếu ngại gõ:</b> nếu shop có wifi, vào thẳng <b>deadpixeltest.org</b> hoặc <b>eizo.be/monitor-test</b>. Nếu máy có PowerPoint: tạo slide nền đen rồi bấm F5.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Chỉnh độ sáng về ~70% và che bớt ánh sáng phòng</b><span class="hint">Để max sẽ làm hở sáng trông tệ hơn thực tế; để thấp sẽ giấu mất lỗi.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Nền ĐEN — soi điểm sáng &amp; hở sáng</b><span class="hint">Chấm sáng giữa nền đen = stuck pixel. Vệt sáng loang từ mép vào = hở sáng. <b>Nhìn thẳng</b>, không nghiêng — góc sáng lên khi nghiêng là IPS glow, bình thường.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Nền TRẮNG — soi điểm chết, ố vàng</b><span class="hint">Chấm đen = điểm chết (soi kỹ vùng giữa). So 4 góc với vùng giữa xem có ám vàng/xanh.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Nền ĐỎ / XANH LÁ / XANH DƯƠNG</b><span class="hint">Bắt lỗi subpixel mà nền đen–trắng không lộ ra. Bước hay bị bỏ qua nhất.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Kéo độ sáng min → max</b><span class="hint">Không được nhấp nháy. Mang ra chỗ cửa sổ xem độ sáng max có đủ dùng.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Xác nhận đúng IPS + ấn nhẹ viền màn</b><span class="hint">Nghiêng 45° màu không được đảo. Ấn viền không được loang màu.</span></span></label></li>
+  </ul>
+
+  <h2><span class="num">4</span> CPU, nhiệt độ, throttling</h2>
+  <ul class="list">
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Mở Task Manager theo dõi</b><span class="hint">Ctrl+Shift+Esc → tab <b>Performance</b> → <b>CPU</b>. Nhìn ô <b>Speed</b> (GHz).</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Ép CPU chạy 100% bằng PowerShell</b><span class="hint">Bấm Win, gõ <code>powershell</code>, dán lệnh này rồi Enter:</span>
+      <pre>1..(Get-CimInstance Win32_ComputerSystem).
+NumberOfLogicalProcessors | % { Start-Job {
+while($true){} } }</pre>
+      <span class="hint">Để chạy <b>10 phút</b>. Dừng bằng:</span>
+      <pre>Get-Job | Stop-Job; Get-Job | Remove-Job</pre></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Theo dõi xung nhịp trong lúc tải</b><span class="hint">i5-8250U khi tải hết 4 nhân phải giữ được <b class="ok">khoảng 2.0–2.6 GHz</b>. <span class="flag">Tụt xuống dưới 1.5 GHz và ở lì đó = throttling nặng</span> → keo tản nhiệt khô, phải vệ sinh (~300–500k).</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Nghe quạt &amp; sờ vỏ</b><span class="hint">Quạt rít, lạch cạch, ù to → bạc quạt hỏng. Vỏ nóng rát ở vùng bàn phím giữa là bình thường; nóng ở chiếu nghỉ tay thì không.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Nhớ tắt job sau khi test</b><span class="hint">Chạy lệnh dừng ở trên, kiểm tra Task Manager về lại ~5% mới thôi.</span></span></label></li>
+  </ul>
+
+  <h2><span class="num">5</span> Ổ cứng &amp; RAM</h2>
+  <ul class="list">
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Xem loại ổ và tình trạng</b><span class="hint">Bấm Win, gõ <code>powershell</code>, chuột phải → <b>Run as administrator</b>, rồi dán:</span>
+      <pre>Get-PhysicalDisk | Format-List FriendlyName,
+MediaType,BusType,HealthStatus,Size</pre>
+      <span class="hint"><b>BusType</b> phải là <b class="ok">NVMe</b>. <span class="flag">Nếu ra "SATA" mà shop quảng cáo NVMe thì trả giá xuống.</span> <b>HealthStatus</b> phải là <b class="ok">Healthy</b>.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Xem số giờ đã chạy &amp; độ mòn ổ</b><span class="hint">Vẫn trong PowerShell admin:</span>
+      <pre>Get-PhysicalDisk | Get-StorageReliabilityCounter |
+Format-List DeviceId,Wear,PowerOnHours,Temperature,
+ReadErrorsTotal,WriteErrorsTotal</pre>
+      <span class="hint"><b>PowerOnHours</b> trên 20.000 giờ là ổ đã dùng rất nhiều. <b>Wear</b> là % hao mòn (một số ổ không báo). <span class="flag">ReadErrors/WriteErrors khác 0 là dấu hiệu xấu.</span></span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Đo tốc độ ổ</b><span class="hint">Mở CMD <b>bằng quyền admin</b> rồi chạy:</span>
+      <pre>winsat disk -drive c</pre>
+      <span class="hint">Xem dòng <b>Disk Sequential 64.0 Read</b>. NVMe thật phải trên <b class="ok">1.500 MB/s</b>. <span class="flag">Khoảng 500 MB/s nghĩa là SSD SATA.</span></span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Xác nhận dung lượng thật</b><span class="hint">Mở This PC — ổ 256 GB hiện ra khoảng <b>238 GB</b>.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Xác nhận RAM</b><span class="hint">Task Manager → Performance → <b>Memory</b>. Kiểm tra đúng 16 GB, xem tốc độ bus và mục "Slots used".</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Test RAM (nếu shop cho thời gian)</b><span class="hint">Bấm Win, gõ <code>mdsched</code> → chọn khởi động lại và kiểm tra ngay. Mất 15–25 phút. Bộ diagnostics của hãng ở mục 0 cũng đã bao gồm test này.</span></span></label></li>
+  </ul>
+
+  <h2><span class="num">6</span> Bàn phím &amp; touchpad</h2>
+  <ul class="list">
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Bật bàn phím ảo để đối chiếu</b><span class="hint">Bấm Win, gõ <code>osk</code> → mở On-Screen Keyboard. Bấm từng phím thật, phím tương ứng trên bàn phím ảo sẽ sáng lên. Không cần internet.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Gõ hết mọi phím vào Notepad</b><span class="hint">Kể cả F1–F12, mũi tên, và các phím riêng của layout Nhật (変換 / 無変換 / 半角).</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Thử đèn nền bàn phím</b><span class="hint">ThinkPad: <code>Fn + Space</code> &nbsp;·&nbsp; Dell: <code>Fn + F10</code></span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>TrackPoint (nút đỏ)</b><span class="hint">Thả tay ra — con trỏ không được tự trôi. Bấm thử cả 3 nút chuột.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Touchpad</b><span class="hint">Click trái/phải, cuộn 2 ngón, zoom 2 ngón.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Nhìn độ mòn keycap</b><span class="hint">Mòn bóng nhiều = máy dùng rất nặng. Dùng để mặc cả.</span></span></label></li>
+  </ul>
+
+  <h2><span class="num">7</span> Cổng &amp; kết nối <span class="tag">thử từng cổng</span></h2>
+  <ul class="list">
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Từng cổng USB-A</b><span class="hint">Cắm chuột hoặc điện thoại vào lần lượt <b>mỗi</b> cổng, đừng chỉ thử một cái.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Từng cổng USB-C</b><span class="hint">Thử cả truyền dữ liệu lẫn cắm sạc — X1 Carbon sạc qua USB-C.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Xuất hình qua HDMI</b><span class="hint">Mượn cáp và màn của shop.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Khe thẻ microSD</b><span class="hint">Rút thẻ trong điện thoại ra thử nếu có.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Jack tai nghe</b><span class="hint">Nghe rõ cả bên trái lẫn bên phải.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Loa ngoài</b><span class="hint">Mở nhạc âm lượng lớn nhất, nghe có rè không.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Webcam &amp; micro</b><span class="hint">Bấm Win, gõ <code>camera</code>. Ghi âm thử bằng app <code>Voice Recorder</code>. X1 Carbon Gen 6 có nắp che ThinkShutter — gạt thử.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>WiFi &amp; Bluetooth</b><span class="hint">Kết nối wifi shop, mở web. Ghép Bluetooth với điện thoại.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Cảm biến vân tay</b><span class="hint">Đăng ký thử một vân tay trong Settings → Accounts → Sign-in options.</span></span></label></li>
+  </ul>
+
+  <h2><span class="num">8</span> Ngoại hình &amp; dấu vết đã sửa</h2>
+  <ul class="list">
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Bản lề</b><span class="hint">Mở/gập nhiều lần — không lỏng, không kêu, không bập bênh.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Ốc mặt đáy</b><span class="hint">Ốc bị toét = máy đã bị mở ra nhiều lần.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Vỏ máy</b><span class="hint">Móp, nứt, nhất là ở 4 góc — dấu hiệu từng rơi.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Soi đèn điện thoại vào các cổng</b><span class="hint">Chân tiếp xúc không được cong hay gỉ.</span></span></label></li>
+  </ul>
+
+  <h2><span class="num">9</span> Chốt điều kiện trước khi trả tiền</h2>
+  <ul class="list">
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Bảo hành bao lâu, gồm những gì</b><span class="hint">Hỏi rõ <b>pin và màn hình có được bảo hành không</b> — nhiều shop loại trừ hai thứ này.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Chính sách đổi trả 7 ngày nếu phát hiện lỗi</b></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Phiếu bảo hành có ghi serial máy</b></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Adapter đi kèm</b><span class="hint">X1 Carbon Gen 6 dùng USB-C 65 W. Kiểm tra hàng zin Lenovo hay hàng lô.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Windows đã kích hoạt bản quyền</b><span class="hint">Settings → System → Activation. Máy doanh nghiệp thường có key OEM sẵn trong BIOS.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Chụp lại tin nhắn chốt giá và cam kết bảo hành</b></span></label></li>
+  </ul>
+
+  <h2><span class="num">10</span> Bước cuối</h2>
+  <ul class="list">
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Khởi động lại máy 2–3 lần, để chạy không tải 10 phút</b><span class="hint">Nhiều lỗi chập chờn (màn hình, wifi, treo máy) chỉ lộ ra sau vài lần boot chứ không hiện ngay lần đầu.</span></span></label></li>
+    <li><label class="item"><input type="checkbox"><span class="txt"><b>Xoá các file test đã tạo trên Desktop</b><span class="hint">File <code>pin.html</code> và <code>t.html</code>.</span></span></label></li>
+  </ul>
+
+  <div class="notes">
+    <h2><span class="num">✎</span> Ghi số liệu tại chỗ</h2>
+    <textarea placeholder="Máy: ......................................  Giá: ..................
+
+Độ chai pin:        ......... %
+Cycle count:        .........
+Xung CPU khi tải:   ......... GHz
+BusType ổ:          NVMe / SATA
+PowerOnHours ổ:     ......... giờ
+Tốc độ đọc:         ......... MB/s
+Diagnostics hãng:   Pass / lỗi .................
+
+Lỗi phát hiện:
+-
+-
+
+Bảo hành:  ......... tháng   (pin: có / không)"></textarea>
+  </div>
+
+  <footer>
+    Checklist mua ThinkPad / Dell Latitude cũ hàng Nhật · Không cần USB, không cần cài phần mềm<br>Tick sẽ mất nếu tải lại trang — nhớ chụp màn hình phần ghi chú trước khi sang máy khác
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var boxes = document.querySelectorAll('label.item input[type="checkbox"]');
+  var counter = document.getElementById('counter');
+  var fill = document.getElementById('barfill');
+  var total = boxes.length;
+
+  function update(){
+    var done = 0;
+    for (var i = 0; i < total; i++) { if (boxes[i].checked) done++; }
+    counter.textContent = done + ' / ' + total;
+    fill.style.width = (total ? (done / total * 100) : 0) + '%';
+  }
+  for (var i = 0; i < total; i++) { boxes[i].addEventListener('change', update); }
+  update();
+})();
+</script>
+
+</body>
+</html>
